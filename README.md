@@ -1,2 +1,9 @@
-# config-management-lab3
+# УВМ (Учебная виртуальная машина) - Вариант 12
 
+Ассемблер и интерпретатор для стековой виртуальной машины.
+
+## Установка
+py -3.11 -m pip install -r requirements.txt
+
+## Запуск
+py -3.11 -m src.main --input <файл.csv> --output <файл.bin>
