@@ -36,18 +36,22 @@ class UvmInterpreter:
                 b3 = self.memory[self.pc + 2]
                 combined = b1 | (b2 << 8) | (b3 << 16)
                 offset = (combined >> 5) & 0xFFFF
-                if len(self.stack) < 2:
-                    print("Ошибка: недостаточно данных для STORE")
+                if not self.stack:
+                    print("Ошибка: стек пуст при STORE")
                     return
                 
-                # Сначала снимаем АДРЕС, потом ЗНАЧЕНИЕ (как в спецификации)
+                # Берем адрес со стека
                 addr = self.stack.pop() + offset
+                # Берем значение со стека
+                if not self.stack:
+                    print("Ошибка: нет значения для STORE")
+                    return
                 value = self.stack.pop()
                 
                 if 0 <= addr < len(self.memory):
                     self.memory[addr] = value
                 else:
-                    print(f"Ошибка: адрес {addr} вне диапазона при STORE")
+                    print(f"Ошибка: адрес {addr} вне диапазона")
                     return
                 self.pc += 3
             elif opcode == 10:  # STORE
